@@ -1,0 +1,25 @@
+---
+- name: Install required system packages
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+    update_cache: true
+
+- name: Create system user for web application
+  ansible.builtin.user:
+    name: "{{ app_user }}"
+    system: true
+    shell: /bin/false
+    create_home: false
+
+- name: Create web application directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: '0755'
+  loop:
+    - "{{ app_directory }}"
+    - "{{ app_directory }}/config"
+    - "{{ app_directory }}/logs"

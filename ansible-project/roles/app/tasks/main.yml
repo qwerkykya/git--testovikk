@@ -1,0 +1,26 @@
+---
+- name: Deploy application script
+  ansible.builtin.template:
+    src: app.py.j2
+    dest: "{{ app_directory }}/app.py"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: '0755'
+  notify: Restart app service
+
+- name: Create systemd unit file for web application
+  ansible.builtin.template:
+    src: webapp.service.j2
+    dest: "/etc/systemd/system/{{ app_name }}.service"
+    owner: root
+    group: root
+    mode: '0644'
+  notify:
+    - Reload systemd daemon
+    - Restart app service
+
+- name: Ensure web application service is enabled and started
+  ansible.builtin.systemd:
+    name: "{{ app_name }}"
+    enabled: true
+    state: started

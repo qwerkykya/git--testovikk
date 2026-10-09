@@ -1,0 +1,9 @@
+---
+app_user: webapp
+app_directory: /opt/webapp
+common_packages:
+  - curl
+  - git
+  - vim
+  - htop
+  - python3

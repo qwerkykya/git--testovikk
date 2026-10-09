@@ -1,0 +1,13 @@
+[Unit]
+Description=Simple Python HTTP Web Application
+After=network.target
+
+[Service]
+Type=simple
+User={{ app_user }}
+WorkingDirectory={{ app_directory }}
+ExecStart=/usr/bin/python3 {{ app_directory }}/app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
